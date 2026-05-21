@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="card">
+    <h2>Pending Articles</h2>
+    <p>Review and approve articles submitted by journalists.</p>
+
+    {% if articles %}
+        {% for article in articles %}
+        <div class="article-item">
+            <h3>{{ article.title }}</h3>
+            <p class="meta">
+                By {{ article.author.username }}
+                {% if article.publisher %}
+                    &mdash; {{ article.publisher.name }}
+                {% endif %}
+            </p>
+            <p>{{ article.content|truncatewords:30 }}</p>
+
+            {# POST form — state-changing actions must not #}
+            {# use GET requests. #}
+            <form method="POST"
+                  action="{% url 'approve_article' article.id %}"
+                  style="display:inline;">
+                {% csrf_token %}
+                <button type="submit" class="btn-approve">
+                    Approve
+                </button>
+            </form>
+        </div>
+        {% endfor %}
+    {% else %}
+        <p>No articles pending approval.</p>
+    {% endif %}
+</div>
+
+{% endblock %}

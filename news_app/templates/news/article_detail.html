@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="card">
+
+    <h2>{{ article.title }}</h2>
+
+    <div class="article-meta">
+        By {{ article.author.username }}
+        • {{ article.created_at }}
+    </div>
+
+    <div class="article-content">
+        <p>{{ article.content }}</p>
+    </div>
+
+    <div class="article-status">
+        {% if article.approved %}
+            Status: Approved
+        {% else %}
+            Status: Pending
+        {% endif %}
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="card">
+    <h1>News Application</h1>
+    <p>
+        Stay informed with the latest articles from
+        journalists and publishers.
+    </p>
+
+    <a href="{% url 'article_list' %}">
+        <button>Browse Articles</button>
+    </a>
+
+    {% if user.is_authenticated %}
+
+        {% if user.role == 'journalist' %}
+            <a href="{% url 'create_article' %}">
+                <button>Write an Article</button>
+            </a>
+        {% endif %}
+
+        {% if user.role == 'editor' %}
+            <a href="{% url 'pending_articles' %}">
+                <button>Review Pending Articles</button>
+            </a>
+        {% endif %}
+
+    {% else %}
+        <p>
+            <a href="{% url 'register' %}">Register</a>
+            or
+            <a href="{% url 'login' %}">log in</a>
+            to access more features.
+        </p>
+    {% endif %}
+</div>
+
+{% endblock %}

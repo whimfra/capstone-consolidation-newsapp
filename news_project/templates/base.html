@@ -1,0 +1,68 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>News Application</title>
+    <link rel="stylesheet"
+          href="{% static 'style.css' %}">
+</head>
+<body>
+
+<nav>
+    <a href="{% url 'home' %}">Home</a>
+    <a href="{% url 'article_list' %}">Articles</a>
+
+    {% if user.is_authenticated %}
+
+        {% if user.role == 'journalist' %}
+            <a href="{% url 'create_article' %}">
+                Write Article
+            </a>
+        {% endif %}
+
+        {% if user.role == 'editor' %}
+            <a href="{% url 'pending_articles' %}">
+                Pending Articles
+            </a>
+        {% endif %}
+
+        <span class="nav-user">
+            {{ user.username }}
+            ({{ user.role }})
+        </span>
+
+        <form method="POST"
+              action="{% url 'logout' %}"
+              style="display:inline;">
+            {% csrf_token %}
+            <button type="submit" class="nav-btn">
+                Log Out
+            </button>
+        </form>
+
+    {% else %}
+        <a href="{% url 'login' %}">Log In</a>
+        <a href="{% url 'register' %}">Register</a>
+    {% endif %}
+</nav>
+
+<div class="container">
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    {% block content %}
+    {% endblock %}
+</div>
+
+<footer>
+    <p>News Application &copy; 2026</p>
+</footer>
+
+</body>
+</html>

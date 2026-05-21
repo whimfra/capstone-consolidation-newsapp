@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="auth-box">
+    <h2>Log Out</h2>
+    <p>Are you sure you want to log out?</p>
+
+    <form method="POST" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit">Yes, log me out</button>
+    </form>
+
+    <a href="{% url 'home' %}">Cancel</a>
+</div>
+
+{% endblock %}

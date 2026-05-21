@@ -1,0 +1,70 @@
+# === Python ===
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+parts/
+var/
+sdist/
+develop-eggs/
+.installed.cfg
+lib/
+lib64/
+wheels/
+
+# === Virtual environments ===
+venv/
+env/
+ENV/
+.venv/
+.env/
+virtualenv/
+
+# === Environment variables (SECRETS) ===
+.env
+
+# === Django ===
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+media/
+
+# === Static files collected by collectstatic ===
+/staticfiles/
+/static_root/
+
+# === Testing ===
+.tox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+htmlcov/
+
+# === IDEs ===
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# === OS files ===
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# === Sphinx documentation build output ===
+# (docs/_build is excluded; docs/ itself is committed)
+docs/_build/
+
+# === Misc ===
+*.bak
+*.orig

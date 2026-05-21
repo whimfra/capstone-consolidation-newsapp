@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="card">
+    <h1>Articles</h1>
+
+    {% for article in articles %}
+        <div class="article-card">
+            <div class="article-title">
+                <a href="/articles/{{ article.id }}/">
+                    {{ article.title }}
+                </a>
+            </div>
+
+            <div class="article-meta">
+                By {{ article.author.username }}
+                • {{ article.created_at }}
+            </div>
+        </div>
+    {% empty %}
+        <p>No articles available.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}
