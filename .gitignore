@@ -61,10 +61,6 @@ htmlcov/
 Thumbs.db
 desktop.ini
 
-# === Sphinx documentation build output ===
-# (docs/_build is excluded; docs/ itself is committed)
-docs/_build/
-
 # === Misc ===
 *.bak
 *.orig
